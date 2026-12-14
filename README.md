@@ -26,3 +26,7 @@ live in every mod at once. The price is that a breaking change also hits them al
 ## Tests
 `python -m pytest`. `tests/test_game_packs.py` reads the installed game's packs (read only) and is skipped
 without the game. Needs `pytest`, `lupa`, `zstandard` and `pillow`.
+
+## Skill
+`skill/twwh3-modding/` is a draft Claude Code skill: how to start, change and test a mod, and what is known about the
+game's engine. The mods' `CLAUDE.md` files point to its reference files, so keep them here. It isn't installed.
