@@ -1,0 +1,27 @@
+[project]
+name = "twwh3-tools"
+version = "0.1.0"
+description = "Shared tools for my Total War: Warhammer III mods: read and build packs, decode db tables, deploy"
+requires-python = ">=3.13"
+# used by path from each mod (see README), never installed; pytest and lupa are only for tests
+dependencies = ["zstandard", "pillow"]
+
+[dependency-groups]
+dev = ["pytest", "lupa"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# LuaJIT uses Windows exceptions internally; faulthandler would print a scary trace for each one
+addopts = "-p no:faulthandler"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+# only rules that catch bugs or fix themselves
+select = ["F", "E4", "E7", "E9", "B", "PLE", "PLW", "I", "UP"]
+ignore = ["E731", "E741"]
+
+[tool.ty.environment]
+python-version = "3.13"
