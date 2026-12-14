@@ -16,4 +16,4 @@ follows [Semantic Versioning](https://semver.org/).
 - One command line for all my Warhammer III mods, replacing the copies in each mod: `deploy` builds a mod's
   pack and copies it to the game, `list` and `extract` look inside any pack.
 - Modules the mods' own scripts use: packs, db tables, launcher thumbnails, and Lua mocks for tests.
-- A draft skill for starting or changing a Warhammer III mod (`skill/twwh3-modding`, not installed).
+- A skill for starting or changing a Warhammer III mod (`skill/twwh3-modding`, linked into `~/.claude/skills`).
