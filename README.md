@@ -4,6 +4,9 @@ What my Total War: Warhammer III mods (`../twwh3_*`) share: building and deployi
 game's packs and db tables, thumbnail helpers, and Lua mocks for tests.
 
 ## Use
+It needs Python 3.13 or later with `zstandard` and `pillow` (`pip install zstandard pillow`). Clone it next to
+the mods, which are on [my GitHub](https://github.com/KevinDieu?tab=repositories&q=twwh3).
+
 Run it through a mod:
 
     python tools/wh3.py deploy --build-only     # build dist/<mod>.pack
@@ -12,7 +15,7 @@ Run it through a mod:
     python tools/wh3.py extract <pack> <text> <out dir>
 
 `wh3.py` in this folder does the same without a mod, for `list` and `extract`. `--version` prints the version.
-`TWWH3_DIR` or `--game-dir` overrides the game folder.
+Set `TWWH3_DIR` (or pass `--game-dir` to `deploy`) to your game folder: the default is where mine is installed.
 
 ## How a mod uses it
 - `tools/wh3.py`, the same small file in every mod, looks for a `twwh3_tools` folder next to the mod (or next
@@ -29,4 +32,9 @@ without the game. Needs `pytest`, `lupa`, `zstandard` and `pillow`.
 
 ## Skill
 `skill/twwh3-modding/` is a draft Claude Code skill: how to start, change and test a mod, and what is known about the
-game's engine. The mods' `CLAUDE.md` files point to its reference files, so keep them here. It isn't installed.
+game's engine. The mods' `CLAUDE.md` files point to its reference files, so keep them here.
+
+## License
+
+[MIT](LICENSE). Total War: Warhammer III and its content belong to their owners; this is an unofficial
+fan project.
