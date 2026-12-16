@@ -26,6 +26,12 @@ the game's own Lua, layouts or tables) or **assumed**. UI sizes are for 2560x144
 - `character_details():is_unique()` is false for legendary heroes (Ulrika). `cap` = 1 in `agent_subtypes` marks
   them. In-game 2026-12-13 (auto_equip).
 - Saved values (`cm:set_saved_value`) are kept in the savegame. In-game 2026-12-13 (camera_presets).
+- A lord in the recruit pool is in `character_list()` with `has_military_force()` false and logical position
+  65535; `SelectAndShowDetailsForCharacter` does nothing for him. In-game 2026-12-15 (skill_point_queue).
+- `PanelClosedCampaign` for `character_details_panel` fires twice when it's closed with its check button.
+  In-game 2026-12-15 (skill_point_queue).
+- Mod scripts run in their own environment: `get_mct` isn't a global for `loadstring`'d
+  code. `core:get_env()` returns that environment. In-game 2026-12-15 (skill_point_queue).
 
 ## Context objects (`cco`)
 - `Call` and `GetContextObjectId` return *no value*, not nil, when there is nothing. `tonumber(c:GetContextObjectId(..))`
@@ -34,6 +40,10 @@ the game's own Lua, layouts or tables) or **assumed**. UI sizes are for 2560x144
 - A component passes its context on to its children, but a parent can keep an old one: the unit info panel's holder
   keeps the last selected army unit while the panel shows a recruitment card. Ask the component that draws the
   thing. In-game 2026-12-12 (lore_replay).
+
+- A character's unit class as the unit panel shows it ("Melee Specialist", "Wizard Lord"):
+  `AgentSubtypeRecordContext.AssociatedUnitOverride.CategoryName` on `CcoCampaignCharacter`. English text, sometimes
+  `{{tr:<key>}}`; there's no language-free role key in the db. In-game 2026-12-15 (skill_point_queue).
 
 ## UI components
 - `find_uicomponent(parent, ...)` searches all descendants for each name in turn and returns `false`, not nil, when
