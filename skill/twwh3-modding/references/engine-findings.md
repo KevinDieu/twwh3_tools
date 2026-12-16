@@ -71,6 +71,13 @@ the game's own Lua, layouts or tables) or **assumed**. UI sizes are for 2560x144
 - Text colours in `[[col:..]]` must be keys of the `ui_colours` table; `[[rgba:..]]` isn't supported. In-game
   2026-12-13 (auto_equip).
 - Names can contain `{{tr:key}}`. `SetStateText` and tooltips resolve it. In-game 2026-12-13 (auto_equip).
+- A mod can ship its own `.twui.xml` layout in its pack and create it with `CreateComponent(id, "<path without
+  .twui.xml>")`: a copy of a vanilla component without its callbacks. `CopyComponent` keeps the callbacks
+  (`ContextTextLabel` rewrote the text within 2 s). In-game 2026-12-15 (skill_point_queue badge).
+- A non-interactive child lets the mouse through to the map, even over its parent button. Round button templates
+  take the mouse only inside their circle. In-game 2026-12-15 (skill_point_queue).
+- `round_extra_small_button` shows `icon_cross_small.png` (an X) until its image is replaced. In-game 2026-12-15.
+- Tooltip lines lose their leading spaces. In-game 2026-12-15.
 
 ## Packs and db tables
 - The pack format is described in `twwh3_tools/pack.py`. Files, every installed pack, 2026-12-14.
